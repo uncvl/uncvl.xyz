@@ -1,8 +1,8 @@
 ---
-title: No Boundaries (Jungle Remixes)
+title: Tech Tabanjah - No Boundaries (Jungle Remixes)
 codename: no boundaries
 catalog: UNCVL001
-type: album
+type: ep
 status: released
 date: 2024-06-01
 format: Digital Album
