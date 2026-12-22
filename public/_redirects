@@ -1,8 +1,5 @@
 # Old hand-written site (uncvl.com) → new URLs. 301 = permanent.
 /index.html                                                          /                                                   301
-/compilation.html                                                    /calls/compilation/                                 301
-/compilation/                                                        /calls/compilation/                                 301
-/compilation                                                         /calls/compilation/                                 301
 /ticket.html                                                         /events/bass-night-genereshaan/#tickets             301
 /uncivilization-bass-night-ignishaan-blind.html                      /events/bass-night-ignishaan/                       301
 /uncivilization-bass-night-drumazan-speshaal-blind.html              /events/bass-night-drumazan-speshaal/               301
@@ -14,3 +11,18 @@
 
 # renamed bundles
 /events/thursday-breaks-2/                                            /events/thursday-breaks-attack-vector/              301
+
+# /artists/ is now /people/
+/artists                                                             /people/                                            301
+/artists/*                                                           /people/:splat                                      301
+
+# The compilation call was taken down (Dec 2026) until the project takes shape. 302 = temporary, so the
+# addresses can be used again.
+/calls                                                               /releases/                                          302
+/calls/*                                                             /releases/                                          302
+/compilation                                                         /releases/                                          302
+/compilation/                                                        /releases/                                          302
+/compilation.html                                                    /releases/                                          302
+/releases/civil-x/                                                   /releases/                                          302
+/releases/civil-y/                                                   /releases/                                          302
+/releases/civil-z/                                                   /releases/                                          302

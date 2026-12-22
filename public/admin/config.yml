@@ -190,7 +190,7 @@ collections:
       - { name: codename, label: Codename, widget: string, required: false }
       - { name: catalog, label: Catalog number, widget: string, required: false, hint: "UNCVL002" }
       - { name: type, label: Type, widget: select, options: [single, ep, album, compilation] }
-      - { name: status, label: Status, widget: select, options: [released, upcoming, open-call, planned], default: upcoming }
+      - { name: status, label: Status, widget: select, options: [released, upcoming, planned], default: upcoming }
       - { name: date, label: Release date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD", required: false }
       - { name: format, label: Format, widget: string, required: false, default: Digital Album }
       - { name: artist_line, label: Artist line, widget: string, hint: "as written on Bandcamp" }
@@ -213,19 +213,29 @@ collections:
         widget: object
         required: false
         fields:
+          - { name: mirlo, label: Mirlo, widget: string, required: false }
+          - { name: bandwagon, label: Bandwagon, widget: string, required: false }
+          - { name: subvert, label: Subvert, widget: string, required: false }
           - { name: bandcamp, label: Bandcamp, widget: string, required: false }
           - { name: soundcloud, label: SoundCloud, widget: string, required: false }
-      - name: elsewhere
-        label: Also available on
+          - { name: artcore, label: Artcore, widget: string, required: false }
+          - { name: audius, label: Audius, widget: string, required: false }
+          - { name: distrosub, label: DistroSub, widget: string, required: false }
+          - { name: itchio, label: itch.io, widget: string, required: false }
+      - name: database_links
+        label: Database Links
         widget: list
         required: false
+        hint: "Music databases. Shown as 'listed on'."
+        summary: "{{fields.name}}"
         fields:
-          - { name: name, label: Name, widget: string, hint: 'Mirlo, Nina Protocol, itch.io…' }
+          - { name: name, label: Name, widget: string, hint: 'MusicBrainz, Discogs, RateYourMusic…' }
           - { name: url, label: URL, widget: string }
-      - { name: bandcamp_id, label: Bandcamp album id, widget: string, required: false, hint: 'Makes the Bandcamp player playable. Bandcamp → Share/Embed → the number after album=' }
+      - { name: mirlo_id, label: Mirlo player id, widget: string, required: false, hint: 'Makes the player under LISTEN. On Mirlo: Share/Embed → the number after trackGroup/ (e.g. 2886), or paste the whole code.' }
       - { name: text_en, label: About (EN), widget: markdown, required: false }
       - { name: text_tr, label: Hakkında (TR), widget: markdown, required: false }
-      - { name: credits, label: Credits, widget: markdown, required: false }
+      - { name: credits, label: Credits (EN), widget: markdown, required: false }
+      - { name: credits_tr, label: Künye (TR), widget: markdown, required: false }
       - { name: order, label: Order (unreleased only), widget: number, required: false }
       - { name: draft, label: Draft (hidden), widget: boolean, default: false, required: false }
       - name: visibility
@@ -237,10 +247,11 @@ collections:
           - { label: "Listed: shown in the lists on the site, the feed and search engines", value: listed }
           - { label: "Unlisted: the page works for anyone with its link, but isn't shown in any list", value: unlisted }
 
-  # ----------------------------------------------------------------- ARTISTS
+  # ------------------------------------------------------------------ PEOPLE
+  # (was "Artists": the folder and the collection keep that name, so links from events and releases go on working)
   - name: artists
-    label: Artists / Sanatçılar
-    label_singular: Artist
+    label: People / Kişiler
+    label_singular: Person
     folder: src/artists
     create: true
     identifier_field: name
@@ -256,8 +267,12 @@ collections:
         fields:
           - { name: name, label: Name, widget: string, hint: "Bandcamp, SoundCloud, Resident Advisor, Instagram…" }
           - { name: url, label: URL, widget: string, hint: 'SoundCloud links get a player automatically' }
-          - { name: bandcamp_id, label: 'Bandcamp id (optional: for a player)', widget: string, required: false }
-      - { name: music_genres, label: Music genres / Müzik türleri, widget: relation, collection: genres, value_field: name, search_fields: [name], display_fields: [name], multiple: true, required: false, hint: "What the artist plays. Type to search, pick one or more." }
+      - { name: music_genres, label: Music genres / Müzik türleri, widget: relation, collection: genres, value_field: name, search_fields: [name], display_fields: [name], multiple: true, required: false, hint: "What they play. Type to search, pick one or more." }
+      - { name: supergenres, label: Supergenres / Üst türler, widget: relation, collection: supergenres, value_field: name, search_fields: [name, code], display_fields: ["{{code}} {{name}}"], multiple: true, required: false, hint: "The person is listed on the page of each supergenre picked here." }
+      - { name: practice, label: Fields of practice / Uğraş alanları, widget: select, multiple: true, required: false, options: [Audio, Visual, Literature, Performance, Organization] }
+      - { name: event_roles, label: Roles in Uncivilization Events, widget: select, multiple: true, required: false, options: [Performer, Marketer, Decorator, Technician, Organizer] }
+      - { name: production_roles, label: Roles in Uncivilization Productions, widget: select, multiple: true, required: false, options: [Audio Producer, Video Producer, Graphic Artist, Zine Maker, Writer, Photographer/Videographer, Game Designer, Developer] }
+      - { name: involvement, label: Involvement in Uncivilization, widget: select, multiple: true, required: false, options: [Core, Collective, Circle, Administrator], hint: "For the team: not shown on the site." }
       - { name: photo, label: Photo, widget: image, required: false }
       - { name: bio_en, label: Bio (EN), widget: markdown, required: false }
       - { name: bio_tr, label: Biyografi (TR), widget: markdown, required: false }
@@ -281,7 +296,7 @@ collections:
     fields:
       - { name: title, label: Title, widget: string }
       - { name: date, label: Date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
-      - { name: kind, label: Kind, widget: select, options: [post, news, open-call, release], default: post }
+      - { name: kind, label: Kind, widget: select, options: [post, news, release], default: post }
       - { name: cover, label: Cover image, widget: image, required: false }
       - { name: text_en, label: Text (EN), widget: markdown, required: false }
       - { name: text_tr, label: Metin (TR), widget: markdown, required: false }
@@ -294,48 +309,6 @@ collections:
           - { name: url, label: Link, widget: string }
           - { name: title, label: Title, widget: string, required: false }
           - { name: bandcamp_id, label: Bandcamp id (only for Bandcamp), widget: string, required: false }
-      - { name: draft, label: Draft (hidden), widget: boolean, default: false, required: false }
-      - name: visibility
-        label: Visibility / Görünürlük
-        widget: select
-        default: listed
-        required: false
-        options:
-          - { label: "Listed: shown in the lists on the site, the feed and search engines", value: listed }
-          - { label: "Unlisted: the page works for anyone with its link, but isn't shown in any list", value: unlisted }
-
-  # ------------------------------------------------------------------- CALLS
-  - name: calls
-    label: Calls / Çağrılar
-    label_singular: Call
-    folder: src/calls
-    create: true
-    identifier_field: title_en
-    slug: "{{title_en}}"
-    summary: "{{title_en}} ({{status}})"
-    fields:
-      - { name: title_en, label: Title (EN), widget: string }
-      - { name: title_tr, label: Başlık (TR), widget: string, required: false }
-      - { name: status, label: Status, widget: select, options: [open, closed], default: open, hint: "Open calls are shown in the CALLS box on the home page." }
-      - { name: date, label: Date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD", required: false }
-      - { name: kline, label: Small line above the title, widget: string, required: false, default: "[:CALL:]" }
-      - { name: description, label: "Short description (search engines and link previews)", widget: text, required: false }
-      - { name: box_head_en, label: Home box heading (EN), widget: text, required: false, hint: "The orange box on the home page" }
-      - { name: box_head_tr, label: Anasayfa kutusu başlığı (TR), widget: text, required: false }
-      - { name: box_body_en, label: Home box text (EN), widget: markdown, required: false }
-      - { name: box_body_tr, label: Anasayfa kutusu metni (TR), widget: markdown, required: false }
-      - { name: text_en, label: Full call (EN), widget: markdown, required: false, hint: "If empty, the Turkish text is shown with a 'needs translation' note." }
-      - { name: text_tr, label: Çağrının tamamı (TR), widget: markdown, required: false }
-      - name: chips
-        label: Jump links at the top
-        widget: list
-        required: false
-        hint: 'Links to headings in the text: "#" + the heading in lower case with dashes, e.g. ## Modlar / Mods → #modlar-mods'
-        summary: "{{fields.en}} → {{fields.href}}"
-        fields:
-          - { name: en, label: Label (EN), widget: string }
-          - { name: tr, label: Etiket (TR), widget: string, required: false }
-          - { name: href, label: Link, widget: string }
       - { name: draft, label: Draft (hidden), widget: boolean, default: false, required: false }
       - name: visibility
         label: Visibility / Görünürlük
@@ -508,6 +481,49 @@ collections:
           - { name: types_tr, label: Tür tipleri (TR), widget: markdown, required: false }
           - { name: types_note_en, label: Genre types note (EN), widget: markdown, required: false, hint: "Shown in a box under the genre types." }
           - { name: types_note_tr, label: Tür tipleri notu (TR), widget: markdown, required: false }
+      - name: accounts
+        label: Links (footer and /links/ pages) / Bağlantılar
+        file: src/_data/accounts.json
+        format: json
+        fields:
+          - { name: chat, label: Chat room (Matrix), widget: string }
+          - name: music
+            label: Music platforms / Müzik platformları
+            label_singular: Platform
+            widget: list
+            summary: "{{fields.name}}"
+            hint: "The same order in the footer and on /links/music-platforms/. Without a link, a platform isn't shown anywhere."
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: icon, label: Icon, widget: select, options: [acidnation, artcore, audius, bandcamp, bandwagon, distrosub, fairplayer, itchio, loops, mastodon, matrix, mirlo, misskey, nostr, peertube, pixelfed, soundcloud, subvert, wafrn] }
+              - { name: url, label: Link, widget: string, required: false }
+              - { name: text_en, label: Description (EN), widget: text, required: false }
+              - { name: text_tr, label: Açıklama (TR), widget: text, required: false }
+          - name: fediverse
+            label: Fediverse accounts / Fediverse hesapları
+            label_singular: Account
+            widget: list
+            summary: "{{fields.name}} · {{fields.platform}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: hover_en, label: Footer hover text (EN), widget: string }
+              - { name: hover_tr, label: Footer hover metni (TR), widget: string, required: false }
+              - { name: platform, label: Platform, widget: string }
+              - { name: icon, label: Icon, widget: select, options: [acidnation, artcore, audius, bandcamp, bandwagon, distrosub, fairplayer, itchio, loops, mastodon, matrix, mirlo, misskey, nostr, peertube, pixelfed, soundcloud, subvert, wafrn] }
+              - { name: avatar, label: Avatar, widget: image }
+              - { name: url, label: Link, widget: string, required: false }
+              - { name: handle, label: Handle, widget: string }
+              - { name: text_en, label: Description (EN), widget: text, required: false }
+              - { name: text_tr, label: Açıklama (TR), widget: text, required: false }
+          - name: nostr
+            label: Nostr
+            widget: object
+            fields:
+              - { name: key, label: Public key, widget: string }
+              - { name: text_en, label: Text above the key (EN), widget: markdown }
+              - { name: text_tr, label: Anahtarın üstündeki metin (TR), widget: markdown, required: false }
+              - { name: more_en, label: Text below the key (EN), widget: markdown, required: false }
+              - { name: more_tr, label: Anahtarın altındaki metin (TR), widget: markdown, required: false }
       - name: vocab
         label: Lists / Listeler
         file: src/_data/vocab.json

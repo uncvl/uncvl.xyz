@@ -12,11 +12,15 @@ bodyClass: page-artist signal
       <figure class="hero__poster hero__poster--square">{% image photo | bundle(page.inputPath), name, "(min-width: 40rem) 16rem, 100vw", true %}</figure>
       {%- endif %}
       <div>
-        <p class="kline">{%- set evW = "event" if played.length == 1 else "events" %}{% set relW = "release" if released.length == 1 else "releases" %}<a href="/artists/">{% t "artists", "sanatçı" %}</a> · peer · {{ played.length }} {% t evW, "etkinlik" %}{% if released.length %} · {{ released.length }} {% t relW, "yayın" %}{% endif %}</p>
+        <p class="kline">{%- set evW = "event" if played.length == 1 else "events" %}{% set relW = "release" if released.length == 1 else "releases" %}<a href="/people/">{% t "people", "kişiler" %}</a> · peer · {{ played.length }} {% t evW, "etkinlik" %}{% if released.length %} · {{ released.length }} {% t relW, "yayın" %}{% endif %}</p>
         <p class="glitch" aria-hidden="true">{{ name | codename | wbr | safe }}</p>
         <h1 class="hero__title">{{ name }}</h1>
         {%- if aka and aka.length %}<p class="hero__by">a.k.a. {{ aka | join(", ") }}</p>{% endif %}
         {%- if music_genres and music_genres.length %}<p class="hero__genres"><span class="k">{% t "genres", "türler" %}</span> {{ ui.genreLinks(music_genres, " · ") }}</p>{% endif %}
+        {#- `involvement` is for the team only: never shown on the site -#}
+        {{ ui.vocabLine(practice, peopleFields.practice, "fields of practice", "uğraş alanları") }}
+        {{ ui.vocabLine(event_roles, peopleFields.event_roles, "roles in events", "etkinliklerdeki rolleri") }}
+        {{ ui.vocabLine(production_roles, peopleFields.production_roles, "roles in productions", "üretimlerdeki rolleri") }}
         {%- if links and links.length %}<p class="actions">{% for l in links %}<a class="btn" href="{{ l.url }}" rel="noopener noreferrer">{{ l.name }} ↗</a>{% endfor %}</p>{% endif %}
       </div>
     </div>
@@ -28,7 +32,7 @@ bodyClass: page-artist signal
       {{ ui.bitext(bio_en, bio_tr) }}
     </section>
     {%- endif %}
-    {{ ui.players({ listen: listen, links: links, bandcamp_id: bandcamp_id, title: title, name: name } | players) }}
+    {{ ui.players({ listen: listen, links: links, name: name } | players) }}
     {%- if released.length %}
     <section aria-labelledby="rel">
       {{ ui.sect("RELEASES", "YAYINLAR", "", "rel") }}

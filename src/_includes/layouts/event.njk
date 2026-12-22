@@ -52,7 +52,7 @@ ogType: article
         <li class="peer">
           {%- if artistPage %}<a class="peer__name" lang="zxx" href="{{ artistPage.url }}">{{ l.name }}</a>{% else %}<span class="peer__name" lang="zxx">{{ l.name }}</span>{% endif %}
           {%- set acts = l.act_type | asList %}
-          {%- if l.duration or acts.length %}<span class="peer__meta">{{ l.duration }}{% if l.duration and acts.length %} · {% endif %}{% for a in acts %}{% t a, a | vocabTr(vocab.act_types) %}{% if not loop.last %} · {% endif %}{% endfor %}</span>{% endif %}
+          {%- if l.duration or acts.length %}<span class="peer__meta">{% for a in acts %}{% t a, a | vocabTr(vocab.act_types) %}{% if not loop.last %} · {% endif %}{% endfor %}{% if l.duration and acts.length %} · {% endif %}{{ l.duration }}</span>{% endif %}
           {%- if l.note_en or l.note_tr %}<span class="peer__note"><span class="l-en" lang="en">{{ l.note_en or l.note_tr }}</span><span class="l-tr" lang="tr">{{ l.note_tr or l.note_en }}</span></span>{% endif %}
         </li>
         {%- endfor %}
@@ -92,7 +92,7 @@ ogType: article
     </section>
     {%- endif %}
     {{ ui.players({ listen: recordings } | players, "SOUND RECORDINGS", "SES KAYITLARI", "recordings") }}
-    {{ ui.players({ listen: listen, links: links, bandcamp_id: bandcamp_id, title: title, name: name } | players) }}
+    {{ ui.players({ listen: listen } | players) }}
     {%- if tickets_en or tickets_tr %}
     <section class="tickets" aria-labelledby="tickets">
       {{ ui.sect("TICKETS", "BİLET", "", "tickets") }}

@@ -1,0 +1,166 @@
+{
+  "chat": "https://matrix.to/#/%23uncivilization-public-square:synod.im",
+  "music": [
+    {
+      "name": "Mirlo",
+      "icon": "mirlo",
+      "url": "https://mirlo.space/uncivilization/",
+      "text_en": "An open-source platform run by a worker co-op, where you buy music directly from the people who make it. It is decentralized and integrates with the fediverse.",
+      "text_tr": "Müziği doğrudan üretenlerden satın aldığın, bir işçi kooperatifinin yürüttüğü açık kaynaklı platform. Merkezsizdir ve fediverse entegrasyonu vardır."
+    },
+    {
+      "name": "Subvert",
+      "icon": "subvert",
+      "url": "",
+      "text_en": "A music marketplace that is a cooperative: it belongs to its members, the artists, labels, workers and supporters who use it.",
+      "text_tr": "Kooperatif olarak kurulmuş bir müzik pazarı: onu kullanan sanatçılara, label'lara, çalışanlara ve destekçilere, yani üyelerine ait."
+    },
+    {
+      "name": "Bandwagon",
+      "icon": "bandwagon",
+      "url": "https://bandwagon.fm/@uncivilization",
+      "text_en": "An open-source music platform for independent artists. It is decentralized and part of the fediverse, so you can follow artists from your own fediverse account.",
+      "text_tr": "Bağımsız sanatçılar için açık kaynaklı bir müzik platformu. Merkezsizdir ve fediverse'ün parçasıdır; sanatçıları kendi fediverse hesabından takip edebilirsin."
+    },
+    {
+      "name": "Fairplayer",
+      "icon": "fairplayer",
+      "url": "https://fairplayer.band/player/artist/uncivilization@mirlo.space",
+      "text_en": "A decentralized streaming player. It plays the music artists publish on their own sites and on platforms like Mirlo.",
+      "text_tr": "Merkezsiz bir müzik çalar. Sanatçıların kendi sitelerinde ve Mirlo gibi platformlarda yayınladığı müzikleri çalar."
+    },
+    {
+      "name": "Bandcamp",
+      "icon": "bandcamp",
+      "url": "https://uncivilization.bandcamp.com/",
+      "text_en": "The well-known store for independent music. You can listen to our releases and buy them here.",
+      "text_tr": "Bağımsız müziğin en bilinen mağazası. Yayınlarımızı burada dinleyebilir ve satın alabilirsin."
+    },
+    {
+      "name": "Soundcloud",
+      "icon": "soundcloud",
+      "url": "https://soundcloud.com/uncvl",
+      "text_en": "This is where we put DJ mixes, along with our releases.",
+      "text_tr": "DJ mix'leri buraya koyuyoruz. Yayınlarımız da burada."
+    },
+    {
+      "name": "Artcore",
+      "icon": "artcore",
+      "url": "https://www.artcore.com/uncivilization",
+      "text_en": "A download store for music from underground and independent artists.",
+      "text_tr": "Underground ve bağımsız sanatçıların müziklerini indirebileceğin bir mağaza."
+    },
+    {
+      "name": "Acid Nation",
+      "icon": "acidnation",
+      "url": "https://www.acidnation.com/label/uncivilization",
+      "text_en": "A platform for streaming and downloading electronic music from independent artists and labels.",
+      "text_tr": "Bağımsız sanatçı ve label'ların elektronik müziklerini dinleyip indirebileceğin bir platform."
+    }
+  ],
+  "fediverse": [
+    {
+      "name": "Uncivilization HQ",
+      "hover_en": "Organization",
+      "hover_tr": "Organizasyon",
+      "platform": "Mastodon",
+      "icon": "mastodon",
+      "avatar": "/links/avatars/hq.png",
+      "url": "https://ieji.de/@uncivilization",
+      "handle": "@uncivilization@ieji.de",
+      "text_en": "Fediverse account of Uncivilization Project for organizational purposes.",
+      "text_tr": "Uncivilization Project'in organizasyonla ilgili fediverse hesabı."
+    },
+    {
+      "name": "Uncivilization Records",
+      "hover_en": "Music Label",
+      "hover_tr": "Müzik Label'ı",
+      "platform": "Mastodon",
+      "icon": "mastodon",
+      "avatar": "/links/avatars/records.png",
+      "url": "https://musicworld.social/@uncivilization",
+      "handle": "@uncivilization@musicworld.social",
+      "text_en": "Fediverse account of Uncivilization Project for announcing events and releases.",
+      "text_tr": "Uncivilization Project'in etkinlik ve yayın duyurularını yaptığı fediverse hesabı."
+    },
+    {
+      "name": "Uncivilization World",
+      "hover_en": "World Building",
+      "hover_tr": "Dünya Oluşturma",
+      "platform": "Mastodon",
+      "icon": "mastodon",
+      "avatar": "/links/avatars/world.png",
+      "url": "https://sunny.garden/@uncivilworld",
+      "handle": "@uncivilworld@sunny.garden",
+      "text_en": "Future component of Uncivilization Project for world building. For now, we boost posts for inspiration. Then we'll build.",
+      "text_tr": "Uncivilization Project'in dünya oluşturma üzerine gelecekteki bileşeni. Şimdilik ilham için gönderileri yeniden paylaşıyoruz. Sonra inşa edeceğiz."
+    },
+    {
+      "name": "Uncivilization Social",
+      "hover_en": "Social",
+      "hover_tr": "Sosyal",
+      "platform": "Misskey",
+      "icon": "misskey",
+      "avatar": "/links/avatars/social.png",
+      "url": "https://s.basspistol.org/@uncivilization",
+      "handle": "@uncivilization@s.basspistol.org",
+      "text_en": "We use this account to socialize. We boost toots of people that joined our fediverse campaign and people that come to our events.",
+      "text_tr": "Bu hesabı sosyalleşmek için kullanıyoruz. Fediverse kampanyamıza katılanların ve etkinliklerimize gelenlerin gönderilerini yeniden paylaşıyoruz."
+    },
+    {
+      "name": "Uncivilization Blog",
+      "hover_en": "Blog",
+      "hover_tr": "Blog",
+      "platform": "Wafrn",
+      "icon": "wafrn",
+      "avatar": "/links/avatars/blog.png",
+      "url": "https://app.wafrn.net/blog/uncivilization",
+      "handle": "@uncivilization@app.wafrn.net",
+      "text_en": "We use this account to post long texts, lists, links, reviews, articles, calls, our campaigns etc.",
+      "text_tr": "Bu hesapta uzun metinler, listeler, bağlantılar, incelemeler, makaleler, çağrılar, kampanyalarımız vb. paylaşıyoruz."
+    },
+    {
+      "name": "Uncivilization Gallery",
+      "hover_en": "Image Gallery",
+      "hover_tr": "Görsel Galerisi",
+      "platform": "Pixelfed",
+      "icon": "pixelfed",
+      "avatar": "/links/avatars/gallery.png",
+      "url": "https://metapixl.com/uncivilization",
+      "handle": "@uncivilization@metapixl.com",
+      "text_en": "We use this account to archive images such as event posters and photos, photo collages, album arts etc.",
+      "text_tr": "Bu hesabı etkinlik afişleri ve fotoğrafları, fotoğraf kolajları, albüm kapakları gibi görselleri arşivlemek için kullanıyoruz."
+    },
+    {
+      "name": "Uncivilization Video",
+      "hover_en": "Video Channel",
+      "hover_tr": "Video Kanalı",
+      "platform": "Peertube",
+      "icon": "peertube",
+      "avatar": "/links/avatars/video.png",
+      "url": "https://v.basspistol.org/c/uncivilization_channel/",
+      "handle": "uncivilization@v.basspistol.org",
+      "text_en": "Fediverse account for Uncivilization's Video Channel.",
+      "text_tr": "Uncivilization'ın video kanalının fediverse hesabı."
+    },
+    {
+      "name": "Uncivilization Short Videos",
+      "hover_en": "Short Videos",
+      "hover_tr": "Kısa Videolar",
+      "platform": "Loops",
+      "icon": "loops",
+      "avatar": "/links/avatars/shortvideos.png",
+      "url": "https://loops.video/@uncivilization",
+      "handle": "@uncivilization@loops.video",
+      "text_en": "Short videos from Uncivilization Project. Here we post vertical format videos from events.",
+      "text_tr": "Uncivilization Project'ten kısa videolar. Burada etkinliklerden dikey formatta videolar paylaşıyoruz."
+    }
+  ],
+  "nostr": {
+    "key": "npub1drzef3mfny58pm8kzty973pfjpwtavzy0wnuhxdp0x7rxgrpr0psrxfm0v",
+    "text_en": "Uncivilization is on [#nostr](https://ieji.de/tags/nostr). Here is our public key:",
+    "text_tr": "Uncivilization [#nostr](https://ieji.de/tags/nostr)'da. Açık anahtarımız:",
+    "more_en": "To learn more about Nostr: [nostr.org](https://nostr.org/)",
+    "more_tr": "Nostr hakkında bilgi edinmek için: [nostr.org](https://nostr.org/)"
+  }
+}

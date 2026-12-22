@@ -4,7 +4,7 @@
 
 ### The easy way: the web editor
 1. Open **https://uncvl.xyz/admin/** and choose **Sign in with GitHub**. You need write access to `uncvl/uncvl.xyz`.
-2. Pick **Events**, **Releases**, **Artists** or **Posts**, then **New**. Fill in the form and upload the poster or cover.
+2. Pick **Events**, **Releases**, **People** or **Posts**, then **New**. Fill in the form and upload the poster or cover.
 3. **Save**. Your change becomes a draft (a pull request). When it's ready, set it to **Ready** and **Publish**.
 4. About a minute later the site is rebuilt and live. Events move from *upcoming* to *past* automatically after their date.
 
@@ -31,7 +31,7 @@
 - **Exhibition** and **Art market**: one artist name per line; each list gets its own heading on the page.
 - **Notes**: anything extra, shown at the very end of the event page.
 - **Resident Advisor link**: the event's page on ra.co (e.g. https://ra.co/events/2424917), shown as "ra" next to the date and venue. For an artist, add their RA page under **Links** with the name *Resident Advisor*.
-- **Visibility** (events, releases, artists, posts, calls): *Unlisted* keeps the page working for anyone who has its link, but leaves it out of every list on the site, the feed, the sitemap and search engines. Good for a private event. *Draft* is different: it hides the page completely.
+- **Visibility** (events, releases, people, posts): *Unlisted* keeps the page working for anyone who has its link, but leaves it out of every list on the site, the feed, the sitemap and search engines. Good for a private event. *Draft* is different: it hides the page completely.
 - **Genres** (Sound → Genres): *Visibility* decides whether a genre is listed on the Sound page, under its supergenres and gets its own page. *Hidden* keeps it in the CMS only; events still show its name as plain text.
 - **Sound recordings**: a SoundCloud playlist or track recorded at the event. Shown under SOUND RECORDINGS.
 
@@ -40,8 +40,8 @@
 
 ### Sound (genres)
 - **Sound: Genres** has one entry per music genre: name, supergenres, description (EN/TR) and "see also" links. Each genre gets a page under /sound/genres/ that lists the events, artists and releases tagged with it. A new genre added here can be picked on events, artists and releases right away.
-- **Sound: Supergenres** holds the umbrella terms (Bass, Break, Core…), with a letter code and a definition. They aren't picked on events: a supergenre page lists the events, artists and releases that have one of its genres.
-- **Artists** and **Releases** have a **Music genres** field too.
+- **Sound: Supergenres** holds the umbrella terms (Bass, Break, Core…), with a letter code and a definition. They aren't picked on events: a supergenre page lists the events and releases that have one of its genres, and the people tagged with it.
+- **People** and **Releases** have a **Music genres** field too.
 - **Site texts → Sound page** has the texts of /sound/: the intro at the top and the Genre types text at the bottom.
 - Renaming a genre: events keep the old name, so change it there too (the site check lists any genre name that doesn't exist).
 
@@ -54,14 +54,24 @@
 - **Site texts → World Building Project page** is /concept/world-building/. Use `##` for main sections and `###` for sub-sections. The jump links at the top point to the four `##` headings; if you rename one, ask for the links to be updated.
 - Both are in English for now; when a Turkish field is empty, the English text is shown with a small "needs translation" note.
 
-### Calls
-**Calls / Çağrılar** holds open calls (like the compilation call). An open call shows as the orange box on the home page (fill in the *Home box* fields) and has its own page under /calls/. Set the status to **closed** when it's over: the box disappears from the home page and the page stays in the archive.
+### Releases
+- **Links**: one field per platform; the page shows them in that order. **Database Links** (MusicBrainz, Discogs, RateYourMusic…) are shown as "listed on".
+- **Mirlo player id**: makes the player under LISTEN. In Mirlo's embed code it is the number after `trackGroup/` (e.g. *2886*); pasting the whole code works too.
+- **Credits (EN)** and **Künye (TR)**: if one is empty, the other is shown in both languages.
+
+### People
+- **Supergenres**: the person is listed on the page of each supergenre picked here.
+- **Fields of practice**, **Roles in Uncivilization Events** and **Roles in Uncivilization Productions** are shown on the person's page.
+- **Involvement in Uncivilization** is for the team and isn't shown on the site. The repository is public though, so it can be read there.
+
+### Links (footer and /links/ pages)
+**Site texts → Links** holds our music platforms, fediverse accounts, Nostr key and chat room. The footer and the pages under /links/ use the same list and order. An entry without a link isn't shown; add the link and it appears.
 
 ## TR
 
 ### Kolay yol: web editörü
 1. **https://uncvl.xyz/admin/** adresine git ve **Sign in with GitHub** ile giriş yap. `uncvl/uncvl.xyz` deposunda yazma yetkin olmalı.
-2. **Events / Releases / Artists / Posts** → **New**. Formu doldur, afişi/kapağı yükle.
+2. **Events / Releases / People / Posts** → **New**. Formu doldur, afişi/kapağı yükle.
 3. **Save** → değişiklik taslak olur (pull request). Hazır olunca **Ready** → **Publish**.
 4. Yaklaşık bir dakika sonra site yeniden oluşturulur. Etkinlikler tarihleri geçince otomatik olarak *geçmiş* listesine taşınır.
 
@@ -87,7 +97,7 @@
 - **Exhibition** ve **Art market**: her satıra bir sanatçı adı; iki liste sayfada ayrı başlıklarla görünür.
 - **Notes**: ek bilgi, etkinlik sayfasının en sonunda görünür.
 - **Resident Advisor link**: etkinliğin ra.co sayfası (örn. https://ra.co/events/2424917), tarih ve mekanın yanında "ra" olarak görünür. Bir sanatçı için RA sayfasını **Links** altına *Resident Advisor* adıyla ekle.
-- **Visibility** (etkinlik, yayın, sanatçı, yazı, çağrı): *Unlisted* sayfayı linki olan herkese açık tutar, ama sitedeki hiçbir listede, feed’de, site haritasında ve arama motorlarında göstermez. Özel bir etkinlik için uygun. *Draft* farklıdır: sayfayı tamamen gizler.
+- **Visibility** (etkinlik, yayın, kişi, yazı): *Unlisted* sayfayı linki olan herkese açık tutar, ama sitedeki hiçbir listede, feed’de, site haritasında ve arama motorlarında göstermez. Özel bir etkinlik için uygun. *Draft* farklıdır: sayfayı tamamen gizler.
 - **Genres** (Sound → Genres): *Visibility*, türün Sound sayfasında, üst türlerinin altında listelenip kendi sayfası olup olmayacağını belirler. *Hidden* türü sadece CMS’te tutar; etkinliklerde adı düz metin olarak görünür.
 - **Sound recordings / Ses kayıtları**: etkinlikte kaydedilen SoundCloud listesi veya parçası. SES KAYITLARI başlığı altında görünür.
 
@@ -96,8 +106,8 @@
 
 ### Ses (türler)
 - **Sound: Genres / Ses: Türler** her müzik türü için bir kayıt tutar: ad, üst türler, açıklama (EN/TR) ve "ayrıca bak" linkleri. Her türün /sound/genres/ altında, o türle etiketlenmiş etkinlikleri, sanatçıları ve yayınları listeleyen bir sayfası olur. Buraya eklenen yeni bir tür etkinliklerde, sanatçılarda ve yayınlarda hemen seçilebilir.
-- **Sound: Supergenres / Ses: Üst türler** çatı terimleri (Bass, Break, Core…) harf kodu ve tanımıyla tutar. Etkinliklerde seçilmezler: bir üst türün sayfası, onun türlerinden birine sahip etkinlikleri, sanatçıları ve yayınları listeler.
-- **Artists** ve **Releases** kayıtlarında da **Music genres** alanı var.
+- **Sound: Supergenres / Ses: Üst türler** çatı terimleri (Bass, Break, Core…) harf kodu ve tanımıyla tutar. Etkinliklerde seçilmezler: bir üst türün sayfası, onun türlerinden birine sahip etkinlikleri ve yayınları, bir de o üst türle etiketlenmiş kişileri listeler.
+- **People** ve **Releases** kayıtlarında da **Music genres** alanı var.
 - **Site texts → Sound page** /sound/ sayfasının metinlerini tutar: üstteki giriş ve en alttaki Tür tipleri metni.
 - Bir türün adını değiştirirsen etkinliklerde eski ad kalır, oralarda da değiştir (site kontrolü olmayan tür adlarını listeler).
 
@@ -110,5 +120,15 @@
 - **Site texts → World Building Project page** /concept/world-building/ sayfasıdır. Ana bölümler için `##`, alt bölümler için `###` kullan. Üstteki atlama linkleri dört `##` başlığına gider; birinin adını değiştirirsen linklerin güncellenmesini iste.
 - İkisi de şimdilik İngilizce; Türkçe alan boşsa İngilizce metin küçük bir "çeviri gerekiyor" notuyla gösterilir.
 
-### Çağrılar
-**Calls / Çağrılar** açık çağrıları tutar (derleme çağrısı gibi). Açık bir çağrı anasayfada turuncu kutu olarak görünür (*Home box / Anasayfa kutusu* alanlarını doldur) ve /calls/ altında kendi sayfası olur. Bitince durumu **closed** yap: kutu anasayfadan kalkar, sayfa arşivde kalır.
+### Yayınlar
+- **Links**: her platform için bir alan; sayfada bu sırayla görünür. **Database Links** (MusicBrainz, Discogs, RateYourMusic…) "listelendiği yerler" olarak görünür.
+- **Mirlo player id**: DİNLE altındaki oynatıcıyı oluşturur. Mirlo'nun embed kodunda `trackGroup/` sonrasındaki sayıdır (örn. *2886*); kodun tamamını yapıştırmak da olur.
+- **Credits (EN)** ve **Künye (TR)**: biri boşsa diğeri iki dilde de gösterilir.
+
+### Kişiler
+- **Supergenres / Üst türler**: kişi, burada seçilen her üst türün sayfasında listelenir.
+- **Fields of practice**, **Roles in Uncivilization Events** ve **Roles in Uncivilization Productions** kişinin sayfasında görünür.
+- **Involvement in Uncivilization** ekip içindir, sitede gösterilmez. Ama depo herkese açık olduğu için orada okunabilir.
+
+### Bağlantılar (footer ve /links/ sayfaları)
+**Site texts → Links** müzik platformlarımızı, fediverse hesaplarımızı, Nostr anahtarımızı ve sohbet odamızı tutar. Footer ve /links/ altındaki sayfalar aynı listeyi ve sırayı kullanır. Linki olmayan kayıt görünmez; link eklenince ortaya çıkar.

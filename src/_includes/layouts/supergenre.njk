@@ -4,7 +4,7 @@ layout: base.njk
 {%- import "macros.njk" as ui with context -%}
 {%- set gs = collections.genres | genresOf(name) -%}
 {%- set evs = collections.events | withSupergenre(collections.genres, name) | reverse -%}
-{%- set arts = collections.artists | withSupergenre(collections.genres, name) -%}
+{%- set arts = collections.artists | taggedSupergenre(name) -%}
 {%- set rels = collections.releases | withSupergenre(collections.genres, name) -%}
 <article class="wrap text-page sound">
   <header class="text-page__head">

@@ -1,0 +1,16 @@
+---
+layout: base.njk
+title: People
+bodyClass: page-list
+permalink: /people/
+description: The people of Uncivilization, from artists who played at our events or released on Uncivilization Records to everyone else involved.
+---
+{#- Everyone in src/artists/ ("People" in the CMS and on the site), A–Z. Not linked from the menu; each page is reached from events and releases. -#}
+{%- import "macros.njk" as ui with context -%}
+<div class="wrap">
+  <header class="list-head">
+    <p class="kline">$ ls ./people · {{ collections.artists.length }} {% t "peers", "kişi" %}</p>
+    <h1 class="list-head__title">{% t "People", "Kişiler" %}</h1>
+  </header>
+  <ul class="tiles">{% for a in collections.artists %}{{ ui.tile(a, "artist") }}{% endfor %}</ul>
+</div>

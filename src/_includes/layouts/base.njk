@@ -1,3 +1,4 @@
+{%- import "macros.njk" as ui with context -%}
 <!doctype html>
 <html lang="{{ pageLang or 'en' }}">
 <head>
@@ -85,16 +86,35 @@
         <span class="comet__tail" aria-hidden="true"></span>
         {% include "brand/logomark.svg" %}
       </a>
-      <ul class="socials">
-        {%- for s in site.socials %}
-        <li><a href="{{ s.url }}" rel="noopener noreferrer">{{ s.name }}</a></li>
-        {%- endfor %}
-      </ul>
+      {#- Links come from src/_data/accounts.json (Site texts → Links). An entry without an address is left out.
+          Wide screens: icons with a hover text. Small and touch screens (no hover): a few grouped text links. -#}
+      <nav class="foot-icons" aria-label="Accounts and platforms">
+        <ul>
+          <li>{{ ui.iconLink("/feed.xml", "rss", "RSS feed", "RSS akışı") }}</li>
+          <li class="foot-sep" aria-hidden="true">|</li>
+          <li>{{ ui.iconLink("/links/music-platforms/", "note", "Music platform links", "Müzik platformu bağlantıları") }}</li>
+          {%- for p in accounts.music %}{% if p.url %}
+          <li>{{ ui.iconLink(p.url, p.icon, p.name, p.name) }}</li>
+          {%- endif %}{% endfor %}
+        </ul>
+        <ul>
+          <li>{{ ui.iconLink(accounts.chat, "matrix", "Chat room", "Sohbet odası") }}</li>
+          <li class="foot-sep" aria-hidden="true">|</li>
+          <li>{{ ui.iconLink("/links/fediverse/", "asterism", "Fediverse links", "Fediverse bağlantıları") }}</li>
+          {%- for a in accounts.fediverse %}{% if a.url %}
+          <li>{{ ui.iconLink(a.url, a.icon, a.hover_en, a.hover_tr or a.hover_en) }}</li>
+          {%- endif %}{% endfor %}
+          <li class="foot-sep" aria-hidden="true">|</li>
+          <li>{{ ui.iconLink("/links/nostr/", "nostr", "Nostr", "Nostr") }}</li>
+        </ul>
+      </nav>
+      <p class="foot-text">
+        <a href="/feed.xml">{% t "rss feed", "rss akışı" %}</a> · <a href="/links/music-platforms/">{% t "music platforms", "müzik platformları" %}</a> · <a href="/links/fediverse/">{% t "fediverse accounts", "fediverse hesapları" %}</a> · <a href="/links/nostr/">nostr</a> · <a href="{{ accounts.chat }}" rel="noopener noreferrer">{% t "chat room", "sohbet odası" %}</a>
+      </p>
       <p class="site-footer__meta">
-        <a href="mailto:{{ site.email.info }}">{{ site.email.info }}</a> ·
-        <a href="/sound/">sound</a> ·
-        <a href="/feed.xml">feed</a> ·
-        <span>© Uncivilization · MÖ 10000 – ∞</span>
+        <a href="mailto:{{ site.email.info }}">{% t "contact", "iletişim" %}</a> <span class="foot-sep" aria-hidden="true">|</span>
+        <a href="/organization/">{% t "organization", "organizasyon" %}</a> · <a href="/concept/">{% t "concept", "konsept" %}</a> · <a href="/sound/">{% t "sound", "ses" %}</a> <span class="foot-sep foot-sep--last" aria-hidden="true">|</span>
+        <span class="foot-cc">{{ ui.icon("cc") }}<span class="sr-only">Creative Commons</span> UNCIVILIZATION · {% t "BC", "MÖ" %} 10000 – ∞</span>
       </p>
     </div>
   </footer>

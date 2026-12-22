@@ -1,5 +1,20 @@
 {#- Reusable view helpers. Import with: {% import "macros.njk" as ui %} -#}
 
+{#- An icon from the sprite (brand/icons → /icons.svg), in the colour of the text around it. -#}
+{%- macro icon(name, cls="icon") -%}
+<svg class="{{ cls }}" aria-hidden="true" focusable="false"><use href="{{ '/icons.svg' | asset }}#{{ name }}"></use></svg>
+{%- endmacro -%}
+
+{#- An icon that is a link; its name shows right away on hover and focus (CSS only, .tip). -#}
+{%- macro iconLink(url, name, en, tr) -%}
+<a class="icon-link" href="{{ url }}"{% if url and url.startsWith("http") %} rel="noopener noreferrer"{% endif %}>{{ icon(name) }}<span class="tip">{% t en, tr %}</span></a>
+{%- endmacro -%}
+
+{#- A value to copy with one click (assets/js/site.js); without JavaScript the button stays hidden. -#}
+{%- macro copy(text) -%}
+<span class="copy"><code class="copy__text">{{ text }}</code><button class="copy__btn" type="button" data-copy="{{ text }}" hidden>{{ icon("copy") }}<span class="tip">{% t "copy to clipboard", "panoya kopyala" %}</span><span class="tip tip--done" role="status"></span></button></span>
+{%- endmacro -%}
+
 {%- macro sect(en, tr, extra="", id="") -%}
 <h2 class="sect"{% if id %} id="{{ id }}"{% endif %}><span aria-hidden="true">[:</span>{% t en, tr %}<span aria-hidden="true">:]</span>{% if extra %} <small>{{ extra | safe }}</small>{% endif %}</h2>
 {%- endmacro -%}
@@ -27,6 +42,12 @@
 {%- for n in list or [] %}{% set g = collections.genres | byName(n) %}{% if g %}<a href="{{ g.url }}">{{ g.data.name }}</a>{% else %}{{ n }}{% endif %}{% if not loop.last %}{{ sep | safe }}{% endif %}{% endfor -%}
 {%- endmacro -%}
 
+{#- One line of values picked from a fixed list (src/_data/peopleFields.json), e.g. a person's roles. -#}
+{%- macro vocabLine(values, list, en, tr) -%}
+{%- set vals = values | asList -%}
+{%- if vals.length %}<p class="hero__genres"><span class="k">{% t en, tr %}</span> {% for v in vals %}{% t v, v | vocabTr(list) %}{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif -%}
+{%- endmacro -%}
+
 {#- Flavor: free text written by the editors, e.g. "bass ⤬ breaks ⤬ core" or "bass breaks core + punk". -#}
 {%- macro flavor(text) -%}
 {%- if text and text.length -%}<span class="genres">{{ text | flavorText | safe }}</span>{%- endif -%}
@@ -49,7 +70,7 @@
     <span class="tile__meta">
       {%- if kind == "artist" %}{% set nEv = collections.events | eventsWithArtist(d.slug) | length %}{% set nRel = collections.releases | releasesWithArtist(d.slug) | length %}{% set evW = "event" if nEv == 1 else "events" %}{% set relW = "release" if nRel == 1 else "releases" %}{% if nEv %}{{ nEv }} {% t evW, "etkinlik" %}{% endif %}{% if nEv and nRel %} · {% endif %}{% if nRel %}{{ nRel }} {% t relW, "yayın" %}{% endif %}
       {%- elif kind == "event" %}{{ d.date | date }} · {{ d.venue.city }}
-      {%- else %}{% if d.catalog %}{{ d.catalog }} · {% endif %}{% t site.releaseTypes[d.type].en, site.releaseTypes[d.type].tr %}{% if d.status == "open-call" %} · <span class="ok">{% t "open call", "açık çağrı" %}</span>{% elif d.status != "released" %} · {{ d.status }}{% endif %}{% endif -%}
+      {%- else %}{% if d.catalog %}{{ d.catalog }} · {% endif %}{% t site.releaseTypes[d.type].en, site.releaseTypes[d.type].tr %}{% if d.status != "released" %} · {{ d.status }}{% endif %}{% endif -%}
     </span>
   </a>
 </li>
@@ -65,7 +86,7 @@
 </li>
 {%- endmacro -%}
 
-{#- SoundCloud / Bandcamp players. `list` comes from the `players` filter. Nothing loads from those sites until a click. -#}
+{#- SoundCloud / Mirlo / Bandcamp players. `list` comes from the `players` filter. Nothing loads from those sites until a click. -#}
 {%- macro players(list, en="LISTEN", tr="DİNLE", id="listen") -%}
 {%- if list and list.length -%}
 <section class="listen" aria-labelledby="{{ id }}">
@@ -73,7 +94,7 @@
   <ul class="players">
     {%- for p in list %}
     <li class="player player--{{ p.type }}">
-      <a class="embed-facade player__facade" href="{{ p.url }}" data-embed="{{ p.embed }}" data-height="{{ p.height }}" data-title="{{ p.label }}" rel="noopener noreferrer">
+      <a class="embed-facade player__facade" href="{{ p.url }}" data-embed="{{ p.embed }}" data-height="{{ p.height }}" data-title="{{ p.label }}"{% if p.sandbox %} data-sandbox="{{ p.sandbox }}"{% endif %} rel="noopener noreferrer">
         <span class="player__play" aria-hidden="true">▶</span>
         <span class="player__body">
           <span class="player__label">{{ p.label }}</span>

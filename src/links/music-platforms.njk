@@ -1,0 +1,26 @@
+---
+layout: base.njk
+title: Music platforms
+bodyClass: page-text page-links
+permalink: /links/music-platforms/
+description: Where to listen to and buy the music of Uncivilization Records.
+---
+{#- Content: src/_data/accounts.json (Site texts → Links in the CMS). -#}
+{%- import "macros.njk" as ui with context -%}
+<article class="wrap text-page">
+  <header class="text-page__head">
+    <p class="kline">$ ls ./links/music-platforms</p>
+    <h1 class="text-page__title">{% t "Music platforms", "Müzik platformları" %}</h1>
+  </header>
+  <ul class="accounts">
+    {%- for p in accounts.music %}{% if p.url %}
+    <li class="account">
+      <a class="account__img account__img--icon" href="{{ p.url }}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">{{ ui.icon(p.icon) }}</a>
+      <div class="account__body">
+        <h2 class="account__name"><a href="{{ p.url }}" target="_blank" rel="noopener noreferrer">{{ p.name }} ↗</a></h2>
+        <p>{% t p.text_en or p.text_tr, p.text_tr or p.text_en %}</p>
+      </div>
+    </li>
+    {%- endif %}{% endfor %}
+  </ul>
+</article>

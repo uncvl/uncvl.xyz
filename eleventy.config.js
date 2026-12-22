@@ -110,7 +110,7 @@ export default function (eleventyConfig) {
   const allReleases = (api) =>
     published(api.getFilteredByGlob("src/releases/*/index.md"))
       .sort((a, b) => {
-        // released first (newest first), then upcoming/open-call/planned in catalog order
+        // released first (newest first), then upcoming/planned in catalog order
         const ra = a.data.status === "released", rb = b.data.status === "released";
         if (ra !== rb) return ra ? -1 : 1;
         return ra ? toDate(b.data.date) - toDate(a.data.date) : (a.data.order || 0) - (b.data.order || 0);
@@ -120,15 +120,6 @@ export default function (eleventyConfig) {
   const allArtists = (api) => api.getFilteredByGlob("src/artists/*.md").sort((a, b) => a.data.name.localeCompare(b.data.name, "tr"));
   eleventyConfig.addCollection("allArtists", allArtists);
   eleventyConfig.addCollection("artists", (api) => listed(allArtists(api)));
-  // Calls (open calls for music, art, text…): open ones first, then by date, newest first
-  const callsSorted = (api) =>
-    published(api.getFilteredByGlob("src/calls/*.md")).sort((a, b) => {
-      const oa = a.data.status !== "closed", ob = b.data.status !== "closed";
-      if (oa !== ob) return oa ? -1 : 1;
-      return toDate(b.data.date || 0) - toDate(a.data.date || 0);
-    });
-  eleventyConfig.addCollection("calls", (api) => listed(callsSorted(api)));
-  eleventyConfig.addCollection("openCalls", (api) => listed(callsSorted(api)).filter((c) => c.data.status !== "closed"));
   // Sound: music genres and supergenres (src/sound/), in the order the team sorted them
   const byOrder = (a, b) => (a.data.order ?? 999) - (b.data.order ?? 999) || a.data.name.localeCompare(b.data.name);
   // visibility: hidden keeps a genre in the CMS only (no page, not on the Sound page or under a supergenre)
@@ -243,17 +234,23 @@ export default function (eleventyConfig) {
   });
 
   // Playable embeds for SoundCloud / Bandcamp links (rendered as click-to-load players).
-  // Sources: `listen: [{url, title?, bandcamp_id?}]`, release `links: {bandcamp, soundcloud}` + `bandcamp_id`,
-  // artist `links: [{name, url, bandcamp_id?}]`.
+  // Sources: `listen: [{url, title?, bandcamp_id?}]` (events, posts) and a person's `links: [{name, url}]`.
   eleventyConfig.addFilter("players", (data) => {
-    const items = [];
-    for (const l of data.listen || []) items.push(l);
-    if (data.links && !Array.isArray(data.links)) {
-      if (data.links.bandcamp) items.push({ url: data.links.bandcamp, bandcamp_id: data.bandcamp_id, title: data.title });
-      if (data.links.soundcloud) items.push({ url: data.links.soundcloud, title: data.title });
-    } else for (const l of data.links || []) items.push({ ...l, title: l.title || data.name });
+    const items = [...(data.listen || [])];
+    if (Array.isArray(data.links)) for (const l of data.links) items.push({ ...l, title: l.title || data.name });
     const seen = new Set();
     return items.map(toPlayer).filter((p) => p && !seen.has(p.url) && seen.add(p.url));
+  });
+  // Releases: Mirlo's "strip with tracklist" player. `mirlo_id` is the number in Mirlo's embed code
+  // (…/widget/trackGroup/2886…); the whole code or address works too.
+  eleventyConfig.addFilter("mirloPlayer", (id, title, url) => {
+    const n = (String(id || "").match(/trackGroup\/(\d+)/) || String(id || "").trim().match(/^(\d+)$/) || [])[1];
+    if (!n) return [];
+    return [{
+      type: "mirlo", url: url || "https://mirlo.space/uncivilization/", label: title, height: 230,
+      embed: `https://mirlo.space/widget/trackGroup/${n}?variant=strip`,
+      sandbox: "allow-forms allow-modals allow-popups allow-presentation allow-same-origin allow-scripts",
+    }];
   });
   function toPlayer(item) {
     let u;
@@ -297,9 +294,11 @@ export default function (eleventyConfig) {
   const has = (list, name) => (Array.isArray(list) ? list : []).some((x) => same(x, name));
   // the genre/supergenre page for a name (or undefined)
   eleventyConfig.addFilter("byName", (items, name) => (items || []).find((i) => same(i.data.name, name)));
-  // events / artists / releases tagged with a genre (music_genres)
+  // events / people / releases tagged with a genre (music_genres)
   eleventyConfig.addFilter("withGenre", (items, name) => (items || []).filter((i) => has(i.data.music_genres, name)));
-  // items tagged with any genre of a supergenre: supergenres connect to events only through genres
+  // people tagged with a supergenre by hand (supergenres)
+  eleventyConfig.addFilter("taggedSupergenre", (items, sup) => (items || []).filter((i) => has(i.data.supergenres, sup)));
+  // events and releases tagged with any genre of a supergenre: they connect to supergenres only through genres
   eleventyConfig.addFilter("withSupergenre", (items, genres, sup) => {
     const names = (genres || []).filter((g) => has(g.data.supergenres, sup)).map((g) => g.data.name);
     return (items || []).filter((i) => names.some((n) => has(i.data.music_genres, n)));

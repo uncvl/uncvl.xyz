@@ -2,7 +2,7 @@
 # static.cloudflareinsights.com / cloudflareinsights.com: Cloudflare Web Analytics (cookieless) beacon.
 # Cloudflare's bot-detection inline snippet stays blocked on purpose (it would need unsafe-inline).
 /*
-  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://media.uncvl.xyz; media-src 'self' https://media.uncvl.xyz; font-src 'self'; style-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; frame-src https://v.basspistol.org https://bandcamp.com https://w.soundcloud.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://media.uncvl.xyz; media-src 'self' https://media.uncvl.xyz; font-src 'self'; style-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; frame-src https://v.basspistol.org https://mirlo.space https://bandcamp.com https://w.soundcloud.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -24,7 +24,7 @@
 # src/assets/js/chat.js); the messages themselves go browser to browser over WebRTC, which CSP doesn't cover.
 /chat/*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://media.uncvl.xyz; media-src 'self' https://media.uncvl.xyz; font-src 'self'; style-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com wss://relay.nostr.net wss://relay.snort.social wss://relay.primal.net wss://nostr.data.haus; frame-src https://v.basspistol.org https://bandcamp.com https://w.soundcloud.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://media.uncvl.xyz; media-src 'self' https://media.uncvl.xyz; font-src 'self'; style-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com wss://relay.nostr.net wss://relay.snort.social wss://relay.primal.net wss://nostr.data.haus; frame-src https://v.basspistol.org https://mirlo.space https://bandcamp.com https://w.soundcloud.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
 
 # Sitemap and feed: plain XML with no scripts or styles, so the page CSP adds nothing, and it stops
 # browsers' built-in XML viewer from formatting them (it uses inline styles). Search engines and feed

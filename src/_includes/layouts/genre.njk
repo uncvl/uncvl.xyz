@@ -21,10 +21,10 @@ layout: base.njk
   <p class="elsewhere"><span class="k">{% t "see also", "ayrıca bak" %}</span> {% for l in links %}<a href="{{ l.url }}" rel="noopener noreferrer">{{ l.name }} ↗</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
   {%- endif %}
 
-  {%- if evs.length %}
-  <section aria-labelledby="g-events">
-    {{ ui.sect("EVENTS", "ETKİNLİKLER", evs.length, "g-events") }}
-    <ol class="log">{% for e in evs %}{{ ui.logrow(e) }}{% endfor %}</ol>
+  {%- if rels.length %}
+  <section aria-labelledby="g-releases">
+    {{ ui.sect("RELEASES", "YAYINLAR", rels.length, "g-releases") }}
+    <ul class="tiles">{% for r in rels %}{{ ui.tile(r, "release") }}{% endfor %}</ul>
   </section>
   {%- endif %}
 
@@ -35,10 +35,10 @@ layout: base.njk
   </section>
   {%- endif %}
 
-  {%- if rels.length %}
-  <section aria-labelledby="g-releases">
-    {{ ui.sect("RELEASES", "YAYINLAR", rels.length, "g-releases") }}
-    <ul class="tiles">{% for r in rels %}{{ ui.tile(r, "release") }}{% endfor %}</ul>
+  {%- if evs.length %}
+  <section aria-labelledby="g-events">
+    {{ ui.sect("EVENTS", "ETKİNLİKLER", evs.length, "g-events") }}
+    <ol class="log">{% for e in evs %}{{ ui.logrow(e) }}{% endfor %}</ol>
   </section>
   {%- endif %}
 

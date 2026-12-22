@@ -1,0 +1,27 @@
+---
+layout: base.njk
+title: Fediverse accounts
+bodyClass: page-text page-links
+permalink: /links/fediverse/
+description: The fediverse accounts of Uncivilization on Mastodon, Misskey, Wafrn, Pixelfed, PeerTube and Loops.
+---
+{#- Content: src/_data/accounts.json (Site texts → Links in the CMS). -#}
+{%- import "macros.njk" as ui with context -%}
+<article class="wrap text-page">
+  <header class="text-page__head">
+    <p class="kline">$ ls ./links/fediverse</p>
+    <h1 class="text-page__title">{% t "Fediverse accounts", "Fediverse hesapları" %}</h1>
+  </header>
+  <ul class="accounts">
+    {%- for a in accounts.fediverse %}{% if a.url %}
+    <li class="account">
+      <a class="account__img" href="{{ a.url }}" target="_blank" rel="me noopener noreferrer" tabindex="-1" aria-hidden="true">{% image a.avatar, "", "6rem" %}</a>
+      <div class="account__body">
+        <h2 class="account__name"><a href="{{ a.url }}" target="_blank" rel="me noopener noreferrer">{{ a.name }}</a> <span class="account__platform">{{ ui.icon(a.icon) }} {{ a.platform }}</span></h2>
+        {{ ui.copy(a.handle) }}
+        <p>{% t a.text_en or a.text_tr, a.text_tr or a.text_en %}</p>
+      </div>
+    </li>
+    {%- endif %}{% endfor %}
+  </ul>
+</article>

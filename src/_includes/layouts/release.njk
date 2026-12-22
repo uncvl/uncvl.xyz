@@ -28,49 +28,50 @@ ogType: music.album
           {%- if status == "released" %}
           <dt>{% t "released", "yayın" %}</dt><dd><time datetime="{{ date | date('iso') }}">{{ date | date }}</time></dd>
           {%- else %}
-          <dt>status</dt><dd class="ok">{% if status == "open-call" %}{% t "open call", "açık çağrı" %}{% else %}{{ status }}{% endif %}</dd>
+          <dt>status</dt><dd class="ok">{{ status }}</dd>
           {%- endif %}
           {%- if format %}<dt>format</dt><dd>{{ format }}</dd>{% endif %}
           {%- if music_genres and music_genres.length %}<dt>{% t "genres", "türler" %}</dt><dd>{{ ui.genreLinks(music_genres) }}</dd>{% endif %}
         </dl>
+        {#- platforms in the order of site.releasePlatforms; the fields are under Links in the CMS -#}
         <p class="actions">
-          {%- if links.bandcamp %}<a class="btn" href="{{ links.bandcamp }}" rel="noopener noreferrer">bandcamp ↗</a>{% endif %}
-          {%- if links.soundcloud %}<a class="btn" href="{{ links.soundcloud }}" rel="noopener noreferrer">soundcloud ↗</a>{% endif %}
-          {%- if status == "open-call" %}<a class="btn" href="/calls/compilation/">{% t "read the call", "çağrıyı oku" %}</a>{% endif %}
+          {%- for p in site.releasePlatforms %}{% if links and links[p.key] %}<a class="btn" href="{{ links[p.key] }}" rel="noopener noreferrer">{{ p.name }} ↗</a>{% endif %}{% endfor %}
         </p>
-        {%- if elsewhere and elsewhere.length %}
-        <p class="elsewhere"><span class="k">{% t "also on", "ayrıca" %}</span> {% for e in elsewhere %}<a href="{{ e.url }}" rel="noopener noreferrer">{{ e.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+        {%- if database_links and database_links.length %}
+        <p class="elsewhere"><span class="k">{% t "listed on", "listelendiği yerler" %}</span> {% for e in database_links %}<a href="{{ e.url }}" rel="noopener noreferrer">{{ e.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
         {%- endif %}
       </div>
     </div>
   </header>
 
   <div class="wrap event__body">
-    {{ ui.players({ listen: listen, links: links, bandcamp_id: bandcamp_id, title: title, name: name } | players) }}
-    {%- if tracklist and tracklist.length %}
-    <section aria-labelledby="tracklist">
-      {{ ui.sect("TRACKLIST", "PARÇALAR", "", "tracklist") }}
-      <ol class="tracks">
-        {%- for t in tracklist %}
-        <li><span class="tracks__n">{{ loop.index | pad(2) }}</span>
-          {%- if t.url %}<a href="{{ t.url }}" rel="noopener noreferrer">{{ t.title }}</a>{% else %}<span>{{ t.title }}</span>{% endif %}
-          <span class="tracks__d">{{ t.artist }}{% if t.artist and t.duration %} · {% endif %}{{ t.duration }}</span></li>
-        {%- endfor %}
-      </ol>
-    </section>
-    {%- endif %}
-
     {%- if text_en or text_tr %}
     <section aria-labelledby="about">
       {{ ui.sect("ABOUT", "HAKKINDA", "", "about") }}
       {{ ui.bitext(text_en, text_tr) }}
     </section>
     {%- endif %}
+    {{ ui.players(mirlo_id | mirloPlayer(title, links.mirlo)) }}
 
-    {%- if credits %}
+    {%- if tracklist and tracklist.length %}
+    <section aria-labelledby="tracklist">
+      {{ ui.sect("TRACKLIST", "PARÇALAR", "", "tracklist") }}
+      <ol class="tracks">
+        {%- for t in tracklist %}
+        <li><span class="tracks__n">{{ loop.index | pad(2) }}</span>
+          {%- if t.url %}<a href="{{ t.url }}" target="_blank" rel="noopener noreferrer">{{ t.title }}</a>{% else %}<span>{{ t.title }}</span>{% endif %}
+          <span class="tracks__d">{{ t.artist }}{% if t.artist and t.duration %} · {% endif %}{{ t.duration }}</span></li>
+        {%- endfor %}
+      </ol>
+    </section>
+    {%- endif %}
+
+    {%- if credits or credits_tr %}
     <section aria-labelledby="credits">
       {{ ui.sect("CREDITS", "KÜNYE", "", "credits") }}
-      <div class="prose prose--mono">{{ credits | md | safe }}</div>
+      {#- short, so a missing translation silently falls back to the other language -#}
+      <div class="prose prose--mono l-en" lang="en">{{ (credits or credits_tr) | md | safe }}</div>
+      <div class="prose prose--mono l-tr" lang="tr">{{ (credits_tr or credits) | md | safe }}</div>
     </section>
     {%- endif %}
 

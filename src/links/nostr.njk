@@ -1,0 +1,18 @@
+---
+layout: base.njk
+title: Nostr
+bodyClass: page-text page-links
+permalink: /links/nostr/
+description: The Nostr public key of Uncivilization.
+---
+{#- Content: src/_data/accounts.json (Site texts → Links in the CMS). -#}
+{%- import "macros.njk" as ui with context -%}
+<article class="wrap text-page">
+  <header class="text-page__head">
+    <p class="kline">$ ls ./links/nostr</p>
+    <h1 class="text-page__title">{% t "Nostr", "Nostr" %}</h1>
+  </header>
+  {{ ui.bitext(accounts.nostr.text_en, accounts.nostr.text_tr) }}
+  <p class="nostr-key">{{ ui.copy(accounts.nostr.key) }}</p>
+  {{ ui.bitext(accounts.nostr.more_en, accounts.nostr.more_tr) }}
+</article>

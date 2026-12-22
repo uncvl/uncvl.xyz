@@ -1,0 +1,98 @@
+{
+  "practice": [
+    {
+      "en": "Audio",
+      "tr": "İşitsel"
+    },
+    {
+      "en": "Visual",
+      "tr": "Görsel"
+    },
+    {
+      "en": "Literature",
+      "tr": "Edebiyat"
+    },
+    {
+      "en": "Performance",
+      "tr": "Performans"
+    },
+    {
+      "en": "Organization",
+      "tr": "Organizasyon"
+    }
+  ],
+  "event_roles": [
+    {
+      "en": "Performer",
+      "tr": "Performansçı"
+    },
+    {
+      "en": "Marketer",
+      "tr": "Tanıtımcı"
+    },
+    {
+      "en": "Decorator",
+      "tr": "Dekoratör"
+    },
+    {
+      "en": "Technician",
+      "tr": "Teknisyen"
+    },
+    {
+      "en": "Organizer",
+      "tr": "Organizatör"
+    }
+  ],
+  "production_roles": [
+    {
+      "en": "Audio Producer",
+      "tr": "Ses Prodüktörü"
+    },
+    {
+      "en": "Video Producer",
+      "tr": "Video Prodüktörü"
+    },
+    {
+      "en": "Graphic Artist",
+      "tr": "Grafik Sanatçısı"
+    },
+    {
+      "en": "Zine Maker",
+      "tr": "Fanzinci"
+    },
+    {
+      "en": "Writer",
+      "tr": "Yazar"
+    },
+    {
+      "en": "Photographer/Videographer",
+      "tr": "Fotoğrafçı/Videograf"
+    },
+    {
+      "en": "Game Designer",
+      "tr": "Oyun Tasarımcısı"
+    },
+    {
+      "en": "Developer",
+      "tr": "Yazılımcı"
+    }
+  ],
+  "involvement": [
+    {
+      "en": "Core",
+      "tr": "Core"
+    },
+    {
+      "en": "Collective",
+      "tr": "Collective"
+    },
+    {
+      "en": "Circle",
+      "tr": "Circle"
+    },
+    {
+      "en": "Administrator",
+      "tr": "Administrator"
+    }
+  ]
+}

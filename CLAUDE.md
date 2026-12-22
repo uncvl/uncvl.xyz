@@ -26,7 +26,11 @@ The website of Uncivilization. Eleventy 3 + Sveltia CMS, deployed on Cloudflare.
 
 ## Things that look odd but are on purpose
 
-- List collections (`events`, `releases`, `artists`, `posts`, `calls`) leave out `visibility: unlisted` entries. For lookups (event numbers, linking a lineup name to an artist page) use `allEvents`, `allReleases`, `allArtists`.
+- List collections (`events`, `releases`, `artists`, `posts`) leave out `visibility: unlisted` entries. For lookups (event numbers, linking a lineup name to an artist page) use `allEvents`, `allReleases`, `allArtists`.
+- "People" on the site and in the CMS are `artists` in the code (`src/artists/`, `collections.artists`); their pages are at `/people/`.
+- A person's `involvement` is for the team and must never be shown on a page.
+- Supergenre pages list only people tagged by hand (`supergenres`); events and releases come from their genres.
+- An entry in `src/_data/accounts.json` without a `url` is not shown anywhere (footer or /links/ pages).
 - Genres use `visibility: listed | hidden`; hidden genres have no page.
 - Event numbers (`evt 0x…`) count all events, so unlisting one doesn't renumber the rest.
 - Upcoming vs past is decided at build time. `.github/workflows/rebuild-after-event.yml` pushes an empty commit the day after an event to trigger a rebuild.

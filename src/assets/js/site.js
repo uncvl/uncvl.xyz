@@ -23,7 +23,7 @@
     });
   }
 
-  // ---- click-to-load embeds: nothing loads from PeerTube / SoundCloud / Bandcamp before a click ----
+  // ---- click-to-load embeds: nothing loads from PeerTube / Mirlo / SoundCloud / Bandcamp before a click ----
   document.addEventListener("click", function (ev) {
     // .embed-facade covers PeerTube videos and SoundCloud / Bandcamp players
     var a = ev.target.closest(".embed-facade[data-embed]");
@@ -35,9 +35,30 @@
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     f.referrerPolicy = "strict-origin-when-cross-origin";
     if (a.dataset.height) f.height = a.dataset.height; // attribute, not inline style (CSP)
-    if (a.dataset.sandbox) f.setAttribute("sandbox", a.dataset.sandbox); // PeerTube: as in its own embed code
+    if (a.dataset.sandbox) f.setAttribute("sandbox", a.dataset.sandbox); // PeerTube, Mirlo: as in their own embed code
     f.className = "embed-frame";
     a.replaceWith(f);
+  });
+})();
+
+// Copy buttons (the copy macro): shown only when they work, i.e. with JavaScript on
+(function () {
+  if (!navigator.clipboard) return;
+  document.querySelectorAll("[data-copy]").forEach(function (b) {
+    var done = b.querySelector(".tip--done"), timer = 0;
+    b.hidden = false;
+    function say(en, tr) {
+      done.textContent = document.documentElement.getAttribute("data-lang") === "tr" ? tr : en;
+      b.classList.add("is-done");
+      clearTimeout(timer);
+      timer = setTimeout(function () { b.classList.remove("is-done"); done.textContent = ""; }, 1500);
+    }
+    b.addEventListener("click", function () {
+      navigator.clipboard.writeText(b.dataset.copy).then(
+        function () { say("copied", "kopyalandı"); },
+        function () { say("couldn't copy", "kopyalanamadı"); }
+      );
+    });
   });
 })();
 

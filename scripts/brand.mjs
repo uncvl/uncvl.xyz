@@ -1,7 +1,7 @@
 // Builds web-ready logo assets from the vector masters in /brand.
 //  - src/_includes/brand/*.svg : clean inline SVGs (fill: currentColor)
 //  - .brand/                   : favicon.svg, PNG icons and the default OG image (copied to the site root)
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { optimize } from "svgo";
 import sharp from "sharp";
 
@@ -121,7 +121,28 @@ async function main() {
       `</svg>\n`
   );
 
-  console.log(`[brand] ${Object.keys(logos).length} inline SVGs, favicon, ${icons.length} icons, og image`);
+  // Icon sprite (/icons.svg) from brand/icons/*.svg: black becomes currentColor, so icons take the link colour.
+  // Used as <svg><use href="/icons.svg#name"></use></svg> (the icon macro in macros.njk).
+  const symbols = [];
+  for (const file of (await readdir("brand/icons")).filter((f) => f.endsWith(".svg")).sort()) {
+    const id = file.replace(/\.svg$/, "");
+    const raw = (await readFile(`brand/icons/${file}`, "utf8"))
+      .replace(/#000000|#020202|#000103|rgb\(0, ?0, ?0\)/g, "currentColor")
+      .replace(/\sclip-path="[^"]*"/g, "") // these only clip to the full canvas
+      .replace(/<rect\b[^>]*\brx="20"[^>]*\/>/g, "");
+    const { data } = optimize(raw, { multipass: true, plugins: [
+      { name: "preset-default", params: { overrides: { convertColors: { currentColor: false } } } },
+      "convertStyleToAttrs", "removeXMLNS", "removeXlink", "removeDimensions",
+      { name: "removeAttrs", params: { attrs: ["id", "class", "data-.*", "color"] } },
+    ] });
+    const root = data.match(/^<svg[^>]*>/)[0];
+    const box = (root.match(/viewBox="([^"]+)"/) || [, "0 0 512 512"])[1];
+    const fill = (root.match(/\sfill="([^"]+)"/) || [])[1] === "none" ? ' fill="none"' : "";
+    symbols.push(`<symbol id="${id}" viewBox="${box}"${fill}>${data.slice(root.length).replace(/<\/svg>\s*$/, "")}</symbol>`);
+  }
+  await writeFile(`${OUT}/icons.svg`, `<svg xmlns="http://www.w3.org/2000/svg">${symbols.join("")}</svg>\n`);
+
+  console.log(`[brand] ${symbols.length} icons in the sprite, ${Object.keys(logos).length} inline SVGs, favicon, ${icons.length} icons, og image`);
 }
 
 main().catch((e) => {

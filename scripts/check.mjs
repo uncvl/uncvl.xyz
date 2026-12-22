@@ -77,7 +77,7 @@ for await (const file of walk("src/events")) {
   }
 }
 
-// Genre fields (events, artists, releases) must name an existing genre (src/sound/genres) or,
+// Genre fields (events, people, releases) must name an existing genre (src/sound/genres).
 // Names are compared case-insensitively.
 const namesIn = async (dir) => {
   const out = new Set();
@@ -124,6 +124,21 @@ for (const dir of ["src/events", "src/artists", "src/releases"]) {
     const rel = file.split(path.sep).join("/");
     for (const g of flowList(fm, "music_genres")) if (!GENRES.has(String(g).toLowerCase())) errors.push(`${rel}: unknown music genre "${g}" (add it under Sound → Genres)`);
   }
+}
+// People: supergenres must exist, and the fixed lists only hold values from src/_data/peopleFields.json.
+const SUPERS = await namesIn("src/sound/supergenres");
+const PEOPLE = JSON.parse(await readFile("src/_data/peopleFields.json", "utf8"));
+for await (const file of walk("src/artists")) {
+  if (!file.endsWith(".md")) continue;
+  const fm = ((await readFile(file, "utf8")).match(/^---\r?\n([\s\S]*?)\r?\n---/) || [])[1] || "";
+  const rel = file.split(path.sep).join("/");
+  for (const s of flowList(fm, "supergenres")) if (!SUPERS.has(s.toLowerCase())) errors.push(`${rel}: unknown supergenre "${s}"`);
+  for (const key of Object.keys(PEOPLE)) for (const v of flowList(fm, key)) if (!inList(PEOPLE[key], v)) errors.push(`${rel}: unknown ${key} "${v}"`);
+}
+// Links (footer, /links/ pages): every icon must be in the sprite (brand/icons)
+const ACCOUNTS = JSON.parse(await readFile("src/_data/accounts.json", "utf8"));
+for (const a of [...ACCOUNTS.music, ...ACCOUNTS.fediverse]) {
+  if (!(await exists(`brand/icons/${a.icon}.svg`))) errors.push(`src/_data/accounts.json: no icon "${a.icon}" for ${a.name}`);
 }
 
 if (errors.length) {

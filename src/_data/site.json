@@ -9,28 +9,6 @@
     "crew": "crew@uncvl.xyz",
     "info": "info@uncvl.xyz"
   },
-  "socials": [
-    {
-      "name": "Bandcamp",
-      "url": "https://uncivilization.bandcamp.com/"
-    },
-    {
-      "name": "Soundcloud",
-      "url": "https://soundcloud.com/uncvl"
-    },
-    {
-      "name": "Youtube",
-      "url": "https://www.youtube.com/channel/UCPhMC6_4XWPYSPt6NBLAfAw"
-    },
-    {
-      "name": "Twitter",
-      "url": "https://twitter.com/uncivilizationr"
-    },
-    {
-      "name": "Instagram",
-      "url": "https://www.instagram.com/uncivilizationrecords/"
-    }
-  ],
   "nav": [
     {
       "url": "/events/",
@@ -96,5 +74,43 @@
       "en": "compilation",
       "tr": "toplama"
     }
-  }
+  },
+  "releasePlatforms": [
+    {
+      "key": "mirlo",
+      "name": "Mirlo"
+    },
+    {
+      "key": "bandwagon",
+      "name": "Bandwagon"
+    },
+    {
+      "key": "subvert",
+      "name": "Subvert"
+    },
+    {
+      "key": "bandcamp",
+      "name": "Bandcamp"
+    },
+    {
+      "key": "soundcloud",
+      "name": "SoundCloud"
+    },
+    {
+      "key": "artcore",
+      "name": "Artcore"
+    },
+    {
+      "key": "audius",
+      "name": "Audius"
+    },
+    {
+      "key": "distrosub",
+      "name": "DistroSub"
+    },
+    {
+      "key": "itchio",
+      "name": "itch.io"
+    }
+  ]
 }
