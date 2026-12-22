@@ -1,5 +1,5 @@
 import path from "node:path";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import markdownIt from "markdown-it";
 import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
@@ -189,6 +189,16 @@ export default function (eleventyConfig) {
   };
   loadMedia();
   eleventyConfig.on("eleventy.before", loadMedia);
+
+  // Pages with <meta name="robots" content="noindex"> (unlisted ones, /chat/) also get it as a header:
+  // Cloudflare's Crawler Hints (IndexNow) sends page addresses to search engines and only skips a page
+  // that has the header. Added to the built _headers, after the rules from public/_headers.
+  eleventyConfig.on("eleventy.after", ({ directories, results, outputMode }) => {
+    if (outputMode !== "fs") return;
+    const urls = results.filter((r) => r.url && /<meta name="robots" content="noindex">/.test(r.content || "")).map((r) => r.url).sort();
+    const rules = urls.map((u) => `${u}\n  X-Robots-Tag: noindex\n`).join("");
+    writeFileSync(path.join(directories.output, "_headers"), `${readFileSync("public/_headers", "utf8").trimEnd()}\n\n# noindex pages (added by eleventy.config.js)\n${rules}`);
+  });
   eleventyConfig.addWatchTarget("src/_data/media.json");
   // Image fields may hold a full R2 URL (https://media.uncvl.xyz/<key>, what the CMS shows and stores)
   // or a site path (/events/<bundle>/poster.jpg, a file still in git). Both map to the same key.

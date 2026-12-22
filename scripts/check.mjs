@@ -140,6 +140,17 @@ const ACCOUNTS = JSON.parse(await readFile("src/_data/accounts.json", "utf8"));
 for (const a of [...ACCOUNTS.music, ...ACCOUNTS.fediverse]) {
   if (!(await exists(`brand/icons/${a.icon}.svg`))) errors.push(`src/_data/accounts.json: no icon "${a.icon}" for ${a.name}`);
 }
+// Every noindex page must also send the header (added in eleventy.config.js), or Crawler Hints would
+// send its address to search engines. /admin/* has its own rule. Cloudflare reads at most 100 rules.
+const HEADERS = (await readFile("_site/_headers", "utf8")).replace(/\r\n/g, "\n");
+for await (const file of walk("_site")) {
+  if (!file.endsWith("index.html")) continue;
+  const url = `/${path.relative("_site", path.dirname(file)).split(path.sep).join("/")}/`.replace("//", "/");
+  if (url.startsWith("/admin/") || !/<meta name="robots" content="noindex">/.test(await readFile(file, "utf8"))) continue;
+  if (!HEADERS.includes(`\n${url}\n  X-Robots-Tag: noindex\n`)) errors.push(`${url}: noindex page without an X-Robots-Tag header in _headers`);
+}
+const RULES = HEADERS.split("\n").filter((l) => /^(\/|https?:)/.test(l)).length;
+if (RULES > 100) errors.push(`_headers has ${RULES} rules; Cloudflare reads only the first 100`);
 
 if (errors.length) {
   console.error(errors.join("\n"));
