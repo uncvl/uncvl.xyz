@@ -7,7 +7,7 @@
 
 {#- An icon that is a link; its name shows right away on hover and focus (CSS only, .tip). -#}
 {%- macro iconLink(url, name, en, tr) -%}
-<a class="icon-link" href="{{ url }}"{% if url and url.startsWith("http") %} rel="noopener noreferrer"{% endif %}>{{ icon(name) }}<span class="tip">{% t en, tr %}</span></a>
+<a class="icon-link" href="{{ url }}"{% if url and url.startsWith("http") %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ icon(name) }}<span class="tip">{% t en, tr %}</span></a>
 {%- endmacro -%}
 
 {#- A value to copy with one click (assets/js/site.js); without JavaScript the button stays hidden. -#}

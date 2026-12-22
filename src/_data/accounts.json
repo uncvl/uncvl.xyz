@@ -51,6 +51,20 @@
       "text_tr": "Underground ve bağımsız sanatçıların müziklerini indirebileceğin bir mağaza."
     },
     {
+      "name": "Audius",
+      "icon": "audius",
+      "url": "https://audius.co/uncivilization",
+      "text_en": "A decentralized streaming platform where you can listen for free.",
+      "text_tr": "Ücretsiz müzik dinleyebileceğin merkezsiz bir platform."
+    },
+    {
+      "name": "Distrosub",
+      "icon": "distrosub",
+      "url": "https://www.distrosub.com/label/uncivilization",
+      "text_en": "Our label page on Distrosub, with our releases.",
+      "text_tr": "Distrosub'daki label sayfamız. Yayınlarımız burada da var."
+    },
+    {
       "name": "Acid Nation",
       "icon": "acidnation",
       "url": "https://www.acidnation.com/label/uncivilization",
